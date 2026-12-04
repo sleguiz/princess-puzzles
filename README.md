@@ -1,6 +1,6 @@
 # Princess Puzzles
 
-A no-reading game for young kids: Castle Run, Maze, Join the dots and Letter sounds.
+A no-reading game for young kids: Castle Run, Maze, Join the dots, Letter sounds and Animal sounds.
 All the voices are pre-recorded (in `audio.js`), so it works on tablets where the built-in speech voice is blocked.
 
 ## Put it online with GitHub Pages (one time, about 10 minutes)
@@ -29,4 +29,5 @@ Progress (stars, dresses, levels) is saved on each device separately.
 
 - `index.html`: the whole game
 - `audio.js`: recorded voice lines and sounds
+- `music.js`: Castle Run background music
 - `sw.js`, `manifest.webmanifest`, `icon-*.png`: offline support and the home-screen icon

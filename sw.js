@@ -2,7 +2,7 @@
    Network first, so a new version shows up the next time the game opens online;
    the saved copy is used only when the tablet is offline. */
 const CACHE = 'princess-puzzles';
-const CORE = ['./', 'index.html', 'audio.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const CORE = ['./', 'index.html', 'audio.js', 'music.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
