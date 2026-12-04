@@ -1,6 +1,6 @@
 # Princess Puzzles
 
-A no-reading game for young kids: Castle Run, Maze, Join the dots, Letter sounds and Animal sounds.
+A no-reading game for young kids: Castle Run, Maze, Join the dots, Letter sounds, Animal sounds and Seek & find.
 All the voices are pre-recorded (in `audio.js`), so it works on tablets where the built-in speech voice is blocked.
 
 ## Put it online with GitHub Pages (one time, about 10 minutes)
