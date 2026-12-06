@@ -188,7 +188,7 @@ details{max-width:360px;margin:8px auto 0}summary{padding:10px;font-size:14px;cu
   <div class="hero" id="hero"></div>
   <div class="swatches" id="swatches"></div>
   <div class="games" id="games"></div>
-  <p class="foot">Every 5 stars unlocks a new dress. Each puzzle has 8 levels (the dots); a level only goes up after a round without many misses.<br><button id="sndtest">Sound check</button> · <button id="reset">Start over</button></p><p class="foot" id="sndmsg" aria-live="polite"></p>
+  <p class="foot">Every 5 stars unlocks a new dress. Each puzzle has 8 levels (the dots); a level only goes up after a round without many misses.<br><button id="sndtest">Sound check</button> · <button id="reset">Start over</button></p><p class="foot" id="sndmsg" aria-live="polite"></p><p class="foot" id="offmsg"></p>
   <details class="foot" id="adult"><summary>Grown-ups: set levels</summary><div id="lvls"></div></details>
 </div>
 <div id="play" class="screen" hidden>
@@ -1221,7 +1221,13 @@ const RUN=(()=>{
 $('#homeBtn').addEventListener('click',goHome);
 $('#sayBtn').addEventListener('click',()=>say(spoken));
 renderHome();
-if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(/github\.io$/.test(location.hostname)){
+  const om=t=>{const el=$('#offmsg');if(el)el.textContent=t};
+  if(!('serviceWorker' in navigator)||!window.caches)om("This browser can't save the game for offline play.");
+  else{om('Saving the game for offline play…');
+    navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+      const chk=n=>caches.open('princess-puzzles').then(c=>Promise.all(['index.html','audio.js','music.js'].map(f=>c.match(f)))).then(m=>{if(m.every(Boolean))om('✓ Saved for offline play. Open it from this same address with no internet.');else if(n<20)setTimeout(()=>chk(n+1),1500);else om('Still saving for offline play. Keep the game open a little longer with internet on.')});chk(0)})
+    .catch(()=>om("This browser can't save the game for offline play."))}}
 }
 </script>
 </body>
